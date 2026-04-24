@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GPS Tracking Polibatam</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <style>
+    #map {
+      height: 500px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>📍 Lokasi Polibatam (Real Map)</h2>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+// 🔥 KOORDINAT AKURAT POLIBATAM
+var polibatam = [1.118673, 104.048442];
+
+// buat map (zoom lebih dekat biar detail)
+var map = L.map('map').setView(polibatam, 17);
+
+// pakai tile yang stabil (tidak error di Sublime)
+L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// marker utama
+L.marker(polibatam).addTo(map)
+  .bindPopup("Politeknik Negeri Batam")
+  .openPopup();
+
+</script>
+
+</body>
+</html>
